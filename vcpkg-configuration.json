@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg-configuration.schema.json",
+  "registries": [
+    {
+      "kind": "filesystem",
+      "path": "vcpkg",
+      "packages": [
+        "cckit",
+        "cckit-string",
+        "cckit-fs",
+        "cckit-math",
+        "cckit-logging",
+        "cckit-uuid"
+      ]
+    }
+  ],
+  "overlay-ports": [
+    "./vcpkg/ports"
+   ],
+  "overlay-triplets": [
+    "./vcpkg/triplets"
+  ]
+}

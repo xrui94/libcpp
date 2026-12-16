@@ -1,0 +1,24 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1013,6 +1013,7 @@
+         ${KTX_JS_COMMON_SOURCE}
+         interface/js_binding/vk_format.inl
+     )
++    target_compile_features(ktx_js PRIVATE cxx_std_17)
+     target_compile_definitions(ktx_js PUBLIC KTX_FEATURE_WRITE)
+     target_link_libraries( ktx_js ktx )
+     target_include_directories(
+@@ -1051,6 +1052,7 @@
+     add_executable( ktx_js_read
+         ${KTX_JS_COMMON_SOURCE}
+     )
++    target_compile_features(ktx_js_read PRIVATE cxx_std_17)
+     target_link_libraries( ktx_js_read ktx_read )
+     target_include_directories(
+         ktx_js_read
+@@ -1088,4 +1090,5 @@
+     add_executable( msc_basis_transcoder_js interface/js_binding/transcoder_wrapper.cpp )
++    target_compile_features(msc_basis_transcoder_js PRIVATE cxx_std_17)
+     target_link_libraries( msc_basis_transcoder_js ktx_read )
+     target_include_directories( msc_basis_transcoder_js
+         PRIVATE

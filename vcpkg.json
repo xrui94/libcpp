@@ -1,0 +1,273 @@
+{
+    "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+    "builtin-baseline": "ed8445dd2a9ba44e0e3ace4e952b2e33130082d9",
+    "dependencies": [
+        {
+            "name": "gtest",
+            "platform": "!emscripten"
+        },
+        {
+            "name": "boost-uuid",
+            "platform": "!emscripten"
+        },
+        "fmt",
+        "spdlog",
+        {
+            "name": "cli11",
+            "platform": "!emscripten"
+        },
+        "nlohmann-json",
+        "pugixml",
+        {
+            "name": "xlnt",
+            "platform": "!emscripten"
+        },
+        "stb",
+        "libwebp",
+        "draco",
+        {
+            "name": "ktx",
+            "features": [
+                "vulkan"
+            ],
+            "platform": "!emscripten"
+        },
+        {
+            "name": "ktx",
+            "default-features": false,
+            "platform": "emscripten"
+        },
+        {
+            "name": "meshoptimizer",
+            "default-features": false
+        },
+        "cgltf",
+        "fastgltf",
+        {
+            "name": "msdfgen",
+            "default-features": false,
+            "features": [
+                "extensions"
+            ]
+        },
+        "earcut-hpp",
+        "glm",
+        "opengl",
+        {
+            "name": "glad",
+            "platform": "windows & x64"
+        },
+        {
+            "name": "glfw3",
+            "platform": "windows & x64"
+        },
+        {
+            "name": "dawn",
+            "features": [
+                "vulkan"
+            ],
+            "platform": "windows & x64"
+        },
+        {
+            "name": "imgui",
+            "features": [
+                "docking-experimental",
+                "glfw-binding",
+                "opengl3-binding",
+                "webgpu-binding"
+            ],
+            "platform": "windows & x64"
+        },
+        {
+            "name": "imgui",
+            "features": [
+                "docking-experimental",
+                "opengl3-binding"
+            ],
+            "platform": "emscripten"
+        },
+        {
+            "name": "gdal",
+            "platform": "x64",
+            "features": [
+                "geos",
+                "sqlite3"
+            ],
+            "default-features": false
+        },
+        {
+            "name": "opencascade",
+            "default-features": false,
+            "features": [],
+            "platform": "x64"
+        },
+        {
+            "name": "osg",
+            "default-features": false,
+            "features": [
+                "plugins"
+            ],
+            "platform": "!emscripten"
+        },
+        "entt",
+        {
+            "name": "openssl",
+            "platform": "!emscripten"
+        },
+        {
+            "name": "cpp-httplib",
+            "platform": "!emscripten"
+        },
+        {
+            "name": "curl",
+            "default-features": false,
+            "features": [
+                "ssl",
+                "http2",
+                "non-http",
+                "websockets",
+                "zstd",
+                "brotli"
+            ],
+            "platform": "!emscripten"
+        },
+        {
+            "name": "tbb",
+            "platform": "!emscripten"
+        },
+        {
+            "name": "cckit",
+            "platform": "!emscripten"
+        }
+    ],
+    "overrides": [
+        {
+            "name": "gtest",
+            "version": "1.17.0#2"
+        },
+        {
+            "name": "boost-uuid",
+            "version": "1.90.0#1"
+        },
+        {
+            "name": "fmt",
+            "version": "12.1.0"
+        },
+        {
+            "name": "spdlog",
+            "version": "1.17.0"
+        },
+        {
+            "name": "cli11",
+            "version": "2.6.2"
+        },
+        {
+            "name": "nlohmann-json",
+            "version": "3.12.0#2"
+        },
+        {
+            "name": "pugixml",
+            "version": "1.15#1"
+        },
+        {
+            "name": "xlnt",
+            "version": "1.6.1#1"
+        },
+        {
+            "name": "stb",
+            "version": "2024-07-29#1"
+        },
+        {
+            "name": "libwebp",
+            "version": "1.6.0#2"
+        },
+        {
+            "name": "draco",
+            "version": "1.5.7"
+        },
+        {
+            "name": "ktx",
+            "version": "4.4.2#0"
+        },
+        {
+            "name": "meshoptimizer",
+            "version": "1.1.1"
+        },
+        {
+            "name": "cgltf",
+            "version": "1.15#0"
+        },
+        {
+            "name": "fastgltf",
+            "version": "0.9.0#0"
+        },
+        {
+            "name": "earcut-hpp",
+            "version": "2.2.4#0"
+        },
+        {
+            "name": "glm",
+            "version": "1.0.3"
+        },
+        {
+            "name": "opengl",
+            "version": "2022-12-04#3"
+        },
+        {
+            "name": "glad",
+            "version": "0.1.36#0"
+        },
+        {
+            "name": "glfw3",
+            "version": "3.4#1"
+        },
+        {
+            "name": "dawn",
+            "version": "20260410.140140"
+        },
+        {
+            "name": "imgui",
+            "version": "1.92.7"
+        },
+        {
+            "name": "msdfgen",
+            "version": "1.13#0"
+        },
+        {
+            "name": "entt",
+            "version": "3.16.0#0"
+        },
+        {
+            "name": "gdal",
+            "version": "3.9.3#1"
+        },
+        {
+            "name": "opencascade",
+            "version": "7.7.2#3"
+        },
+        {
+            "name": "osg",
+            "version": "3.6.5#27"
+        },
+        {
+            "name": "openssl",
+            "version": "3.6.3#0"
+        },
+        {
+            "name": "cpp-httplib",
+            "version": "0.46.1#0"
+        },
+        {
+            "name": "curl",
+            "version": "8.21.0#1"
+        },
+        {
+            "name": "tbb",
+            "version": "2022.3.0#0"
+        },
+        {
+            "name": "cckit",
+            "version": "0.1.0"
+        }
+    ]
+}
