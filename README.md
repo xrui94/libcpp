@@ -8,16 +8,34 @@
 
 - `vcpkg.json`：第三方依赖清单及版本配置。
 - `vcpkg-configuration.json`：本地 registry、overlay ports 和 overlay triplets 配置。
-- `vcpkg/ports`：项目维护的自定义 vcpkg ports，例如 `cckit`。
+- `vcpkg/ports`：项目维护的自定义 vcpkg ports，例如 [cckit](https://github.com/xrui94/cckit)(自己的C++代码)。
 - `vcpkg/triplets`：项目维护的目标平台配置，例如 Linux 动态库和 Emscripten。
 
 ## 前置条件
 
-- 已准备好 vcpkg 命令行工具，并能在终端运行 `vcpkg`。
+- 已准备好 vcpkg 命令行工具（具体安装配置方式，参考 [vcpkg](https://learn.microsoft.com/zh-cn/vcpkg/) 官方文档），并能在终端运行 `vcpkg`。
 - 已安装对应目标平台的 C/C++ 编译工具链。
 - 构建 Emscripten/WebAssembly 依赖前，先安装 Emscripten SDK 并设置 `EMSDK`。
 
 首次构建依赖仍需从上游下载源码或二进制文件。网络不稳定时，可按需配置代理。安装完成后，消费者项目通常只需访问本地共享目录；升级或添加依赖时则需要重新安装。
+
+如果需要通过 HTTP/HTTPS 代理访问上游，可在运行 `vcpkg install` 的终端中设置代理环境变量。请将示例中的地址和端口替换为本机代理软件实际提供的 HTTP 代理地址。
+
+Windows PowerShell：
+
+```powershell
+$env:HTTP_PROXY = "http://127.0.0.1:6864"
+$env:HTTPS_PROXY = "http://127.0.0.1:6864"
+```
+
+Linux shell（bash/zsh）：
+
+```bash
+export HTTP_PROXY="http://127.0.0.1:6864"
+export HTTPS_PROXY="http://127.0.0.1:6864"
+```
+
+以上设置仅对当前终端会话及其启动的进程生效；如果希望每次打开终端都生效，可将对应设置加入 PowerShell 配置文件或 `~/.bashrc` / `~/.zshrc`。
 
 ## 安装依赖
 
@@ -28,19 +46,19 @@
 ```powershell
 vcpkg install `
   --triplet x64-windows `
-  '--x-install-root=C:\env\libc++\vcpkg-x64-windows'
+  '--x-install-root=C:\env\libcpp\vcpkg-x64-windows'
 ```
 
-实际安装目录为 `C:\env\libc++\vcpkg-x64-windows\x64-windows`，其下包含 `include`、`lib`、`bin` 和 `share`。
+实际安装目录为 `C:\env\libcpp\vcpkg-x64-windows\x64-windows`，其下包含 `include`、`lib`、`bin` 和 `share`。
 
 ### Linux x64
 
 ```bash
 vcpkg install --triplet x64-linux-dynamic \
-  --x-install-root="$HOME/MySpace/env/libc++/vcpkg"
+  --x-install-root="$HOME/MySpace/env/libcpp/vcpkg"
 ```
 
-实际安装目录为 `$HOME/MySpace/env/libc++/vcpkg/x64-linux-dynamic`。省略 `--x-install-root` 时，manifest 模式默认安装到仓库下的 `vcpkg_installed/x64-linux-dynamic`。
+实际安装目录为 `$HOME/MySpace/env/libcpp/vcpkg/x64-linux-dynamic`。省略 `--x-install-root` 时，manifest 模式默认安装到仓库下的 `vcpkg_installed/x64-linux-dynamic`。
 
 ### Emscripten / WebAssembly
 
@@ -49,10 +67,10 @@ vcpkg install --triplet x64-linux-dynamic \
 ```powershell
 $env:EMSDK = 'C:\env\emsdk'
 vcpkg install --triplet wasm32-emscripten `
-  '--x-install-root=C:\env\libc++\vcpkg'
+  '--x-install-root=C:\env\libcpp\vcpkg'
 ```
 
-实际安装目录为 `C:\env\libc++\vcpkg\wasm32-emscripten`。省略 `--x-install-root` 时，默认目录为仓库下的 `vcpkg_installed/wasm32-emscripten`。
+实际安装目录为 `C:\env\libcpp\vcpkg\wasm32-emscripten`。省略 `--x-install-root` 时，默认目录为仓库下的 `vcpkg_installed/wasm32-emscripten`。
 
 不同操作系统、架构和 triplet 的依赖产物不能互相替代，应分别安装并为消费者项目选择匹配的目录。
 
@@ -62,7 +80,7 @@ vcpkg install --triplet wasm32-emscripten `
 
 ```powershell
 cmake -S . -B build `
-  -DCMAKE_PREFIX_PATH="C:/env/libc++/vcpkg-x64-windows/x64-windows"
+  -DCMAKE_PREFIX_PATH="C:/env/libcpp/vcpkg-x64-windows/x64-windows"
 
 cmake --build build --config Release
 ```
